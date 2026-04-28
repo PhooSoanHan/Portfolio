@@ -289,17 +289,17 @@ export default function App() {
 
               <div className="rounded-[1.5rem] bg-[#fff0d8] p-4 md:p-5">
                 <div className="grid gap-4 md:grid-cols-3">
-                  <a href="mailto:your.email@example.com" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
+                  <a href="mailto:phoosoanhan61@gmail.com" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
                     <span className="mb-3 block text-3xl">✉️</span>
                     <p className="font-black">Email</p>
                     <p className="mt-1 break-words text-sm text-[#6f5846]">phoosoanhan61@gmail.com</p>
                   </a>
-                  <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
+                  <a href="https://www.linkedin.com/in/phoo-soan-han/" target="_blank" rel="noreferrer" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
                     <span className="mb-3 block text-3xl">💼</span>
                     <p className="font-black">LinkedIn</p>
                     <p className="mt-1 break-words text-sm text-[#6f5846]">www.linkedin.com/in/phoo-soan-han/</p>
                   </a>
-                  <a href="https://github.com" target="_blank" rel="noreferrer" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
+                  <a href="https://github.com/PhooSoanHan" target="_blank" rel="noreferrer" className="rounded-2xl border border-[#e8c7a1] bg-white p-5 transition hover:-translate-y-1 hover:bg-[#fffaf2]">
                     <span className="mb-3 block text-3xl">🐙</span>
                     <p className="font-black">GitHub</p>
                     <p className="mt-1 break-words text-sm text-[#6f5846]">https://github.com/PhooSoanHan</p>
