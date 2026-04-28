@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 
 const projects = [
   {
@@ -17,9 +18,9 @@ const projects = [
     description:
       "Developed a Raspberry Pi solution integrated with sensors to capture vehicle data and transmit it to Firebase in real time. The project focused on reliable hardware-software communication, remote monitoring, and building practical IoT system integration skills.",
     skills: ["Raspberry Pi", "IoT", "Sensors", "Firebase", "Embedded Systems"],
-    image: "/photos/2.jpg",
+    image: "/photos/2.png",
   },
-  {
+/*  {
     title: "Data Analytics & Workflow Projects",
     icon: "📊",
     short: "Data processing and reporting using modern analytics tools.",
@@ -27,7 +28,7 @@ const projects = [
       "Worked with Python, SQL, Power BI, Excel, and KNIME to clean data, automate workflows, and present insights clearly. Strengthened practical skills in analytics and business-focused reporting.",
     skills: ["Python", "SQL", "Power BI", "Excel", "KNIME"],
     image: "/photos/3.jpg",
-  },
+  },*/
   {
     title: "Digital Logic Game Box",
     icon: "🎮",
@@ -93,13 +94,14 @@ export default function App() {
         <nav className="hidden gap-7 rounded-full border border-[#e8c7a1] bg-white/70 px-6 py-3 text-sm font-semibold text-[#6f5846] shadow-sm backdrop-blur md:flex">
           <a href="#about" className="hover:text-[#d97706]">About</a>
           <a href="#projects" className="hover:text-[#d97706]">Projects</a>
+          <a href="#testimonial" className="hover:text-[#d97706]">Testimonial</a>
           <a href="#contact" className="hover:text-[#d97706]">Contact</a>
         </nav>
       </header>
 
       <main id="top" className="relative z-10">
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 md:grid-cols-[0.95fr_1.05fr] md:pt-24">
-          <div>
+          <div className="animate-slideLeft">
             <p className="mb-5 inline-flex rounded-full border border-[#e8b66d] bg-white/80 px-5 py-2 text-sm font-semibold text-[#b45309] shadow-sm">
               Computer Engineering · Cloud · Automation · AI
             </p>
@@ -124,7 +126,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative min-h-[430px]">
+          <div className="relative min-h-[430px] animate-popUp">
             <div className="absolute left-4 top-0 w-64 rotate-[-4deg] rounded-[2rem] border-2 border-[#c08457] bg-white p-6 shadow-xl md:w-72">
               <div className="mb-5 h-36 rounded-[1.5rem] bg-[#ffe8bd] flex items-center justify-center text-6xl">🌞</div>
               <p className="font-black text-xl">Portfolio snapshot</p>
@@ -154,13 +156,25 @@ export default function App() {
 
         <section id="about" className="mx-auto max-w-6xl px-5 py-16">
           <div className="grid gap-6 md:grid-cols-[1.4fr_0.8fr]">
-            <div className="rounded-[2rem] border-2 border-[#e8c7a1] bg-white/85 p-8 shadow-[0_18px_40px_rgba(89,57,33,0.10)] md:p-10">
+            <motion.div
+                initial={{ opacity: 0, x: -80 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: true, amount: 0.3 }}
+                className="rounded-[2rem] border-2 border-[#e8c7a1] bg-white/85 p-8 shadow-[0_18px_40px_rgba(89,57,33,0.10)] md:p-10"
+              >
               <p className="mb-3 text-3x1 font-bold uppercase tracking-[0.22em] text-[#d97706] md:text-5x1">About Me</p>
               <p className="leading-8 text-[#6f5846]">
                 I’m a Computer Engineering graduate with interests in software, cloud systems, networking, automation, and emerging technologies. I enjoy building practical projects, solving technical problems, and learning through hands-on experience. I’m especially interested in creating solutions that connect both hardware and software in meaningful ways.
               </p>
-            </div>
-            <div className="rounded-[2rem] border-2 border-[#e8c7a1] bg-[#fff0d8] p-8 shadow-[0_18px_40px_rgba(89,57,33,0.10)]">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              viewport={{ once: true, amount: 0.3 }}
+              className="rounded-[2rem] border-2 border-[#e8c7a1] bg-[#fff0d8] p-8 shadow-[0_18px_40px_rgba(89,57,33,0.10)]"
+            >
               <p className="mb-3 text-3x1 font-bold uppercase tracking-[0.22em] text-[#d97706] md:text-5x1">Core Skills</p>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
@@ -169,7 +183,7 @@ export default function App() {
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -180,8 +194,20 @@ export default function App() {
           </div>
 
           <div className="space-y-16">
-            {projects.map((project, index) => (
-              <div key={project.title} className={`grid items-center gap-8 md:grid-cols-2 ${index % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""}`}>
+            {projects.map((project, index) => {
+              const textFromLeft = index % 2 === 0;
+
+              return (
+                <motion.div
+                  key={project.title}
+                  initial={{ opacity: 0, x: textFromLeft ? -80 : 80 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  className={`grid items-center gap-8 md:grid-cols-2 ${
+                    index % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
                 <div className="space-y-5">
                   <div className="inline-flex rounded-full border border-[#e8c7a1] bg-white px-4 py-2 text-sm font-bold text-[#d97706]">
                     0{index + 1}
@@ -213,9 +239,41 @@ export default function App() {
                     <div className="hidden h-full w-full items-center justify-center text-7xl md:text-8xl">{project.icon}</div>
                   </div>
                 </button>
-              </div>
-            ))}
+              </motion.div>
+              );
+            })}
           </div>
+        </section>
+
+        <section id="testimonial" className="mx-auto max-w-6xl px-5 py-20">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="rounded-[2rem] border-2 border-[#e8c7a1] bg-white/85 p-8 shadow-[0_18px_40px_rgba(89,57,33,0.10)] md:p-10"
+          >
+            <p className="mb-3 text-3x1 font-bold uppercase tracking-[0.22em] text-[#d97706] md:text-5x1">
+              Testimonial
+            </p>
+
+            <p className="mt-6 max-w-4xl text-2xl font-black leading-snug text-[#2f261d]">
+              “Her strong sense of responsibility, attention to detail, and willingness to learn made her a reliable and proactive team member.”
+            </p>
+
+            <p className="mt-5 text-[#6f5846]">
+              — Chen Aixue, Internship Supervisor
+            </p>
+
+            <a
+              href="/testimonials/Testimonial for Phoo Soan Han.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex rounded-full bg-[#2f261d] px-7 py-4 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#4a3728]"
+            >
+              View Full Testimonial
+            </a>
+          </motion.div>
         </section>
 
         <section id="contact" className="mx-auto max-w-6xl px-5 py-20">
